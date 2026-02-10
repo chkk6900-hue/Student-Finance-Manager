@@ -374,17 +374,21 @@ def internal_error(error):
     """Handle 500 errors"""
     return jsonify({'error': 'Internal server error'}), 500
 
-if __name__ == '__main__':
-    # Ensure the templates directory exists
-    if not os.path.exists('templates'):
-        os.makedirs('templates')
-    
-    # Copy index.html to templates directory
+if __name__ == "__main__":
+    import os
     import shutil
-    shutil.copy('index.html', 'templates/index.html')
-    
-    # Initialize database
+
+    # Ensure templates directory exists
+    if not os.path.exists("templates"):
+        os.makedirs("templates")
+
+    shutil.copy("index.html", "templates/index.html")
+
     init_db()
+
+    port = int(os.environ.get("PORT", 5000))
+    app.run(host="0.0.0.0", port=port)
+
     
     # Run the application
     print("Starting Student Finance Manager...")
@@ -392,6 +396,7 @@ if __name__ == '__main__':
     if __name__ == "__main__":
     import os
     port = int(os.environ.get("PORT", 5000))
-    app.run(host="0.0.0.0", port=port)
+        app.run(host="0.0.0.0", port=port)
+
 
 
